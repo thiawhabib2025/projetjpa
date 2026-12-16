@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Employés | Vente de vélos</title>
+    <link rel="stylesheet" th:href="@{/styles.css}">
+</head>
+<body>
+<main>
+    <h1>Liste des employés</h1>
+    <nav th:replace="~{fragments/navigation :: navigation}"></nav>
+    <p th:if="${#lists.isEmpty(employes)}">Aucun employé trouvé.</p>
+    <table th:unless="${#lists.isEmpty(employes)}">
+        <thead>
+        <tr><th>ID</th><th>Prénom</th><th>Nom</th><th>Email</th><th>Téléphone</th><th>Magasin</th><th>Actif</th></tr>
+        </thead>
+        <tbody>
+        <tr th:each="employe : ${employes}">
+            <td th:text="${employe.id}"></td>
+            <td th:text="${employe.prenom}"></td>
+            <td th:text="${employe.nom}"></td>
+            <td th:text="${employe.email}"></td>
+            <td th:text="${employe.telephone ?: '—'}"></td>
+            <td th:text="${employe.magasinId}"></td>
+            <td th:text="${employe.actif ? 'Oui' : 'Non'}"></td>
+        </tr>
+        </tbody>
+    </table>
+</main>
+</body>
+</html>

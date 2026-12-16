@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Stocks | Vente de vélos</title>
+    <link rel="stylesheet" th:href="@{/styles.css}">
+</head>
+<body>
+<main>
+    <h1>Stock restant par produit</h1>
+    <nav th:replace="~{fragments/navigation :: navigation}"></nav>
+    <p>La quantité affichée est le total disponible dans tous les magasins.</p>
+    <p th:if="${#lists.isEmpty(stocks)}">Aucun stock trouvé.</p>
+    <table th:unless="${#lists.isEmpty(stocks)}">
+        <thead>
+        <tr><th>ID produit</th><th>Produit</th><th>Quantité totale</th></tr>
+        </thead>
+        <tbody>
+        <tr th:each="stock : ${stocks}">
+            <td th:text="${stock.productId}"></td>
+            <td th:text="${stock.productName}"></td>
+            <td th:text="${stock.quantity}"></td>
+        </tr>
+        </tbody>
+    </table>
+</main>
+</body>
+</html>

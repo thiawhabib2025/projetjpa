@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Produits | Vente de vélos</title>
+    <link rel="stylesheet" th:href="@{/styles.css}">
+</head>
+<body>
+<main>
+    <h1>Liste des produits</h1>
+    <nav th:replace="~{fragments/navigation :: navigation}"></nav>
+    <p th:if="${#lists.isEmpty(produits)}">Aucun produit trouvé.</p>
+    <table th:unless="${#lists.isEmpty(produits)}">
+        <thead>
+        <tr><th>ID</th><th>Nom</th><th>Marque</th><th>Catégorie</th><th>Année</th><th>Prix de départ</th></tr>
+        </thead>
+        <tbody>
+        <tr th:each="produit : ${produits}">
+            <td th:text="${produit.id}"></td>
+            <td th:text="${produit.nom}"></td>
+            <td th:text="${produit.marqueId}"></td>
+            <td th:text="${produit.categorieId}"></td>
+            <td th:text="${produit.anneeModel}"></td>
+            <td th:text="${#numbers.formatDecimal(produit.prixDepart, 1, 2)} + ' $'"></td>
+        </tr>
+        </tbody>
+    </table>
+</main>
+</body>
+</html>
